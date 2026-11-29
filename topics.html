@@ -161,6 +161,30 @@
 <!-- TOPICS -->
 <!-- ============================================================ -->
 
+<div class="topic" data-cat="safety">
+  <div class="topic-header">
+    <span class="topic-cat cat-safety">Safety</span>
+    <span class="topic-cat cat-industry">Industry</span>
+    <div class="topic-title-block">
+      <div class="topic-title"><span class="status-dot status-active"></span>Silent degradation: users start testing whether a model holds back, five months after the policy was reversed</div>
+      <div class="topic-summary">In June, Anthropic's original Fable system card described safeguards that would quietly "limit Claude's effectiveness" on frontier-LLM work, and Anthropic reversed this on <strong>Jun 11</strong>; blocked requests now visibly fall back to a weaker model. On <strong>Nov 27–28, 2026</strong>, the suspicion came back as HN's top AI thread two days running. First came anecdotes (654 points), then a Tim Sweeney post calling silent degradation "sabotage" (764), then the first public experiment: Xinya Du's 295-session Claude Code study (953). The study found no sandbagging, and a first-round quality drop didn't replicate. The policy was reversed, but users still can't tell a weak answer from a degraded one. The open question is whether labs will offer a verifiable signal, such as an API flag when a safeguard fires, or whether users will keep running their own tests. Commenters are also extending the worry from safety safeguards to terms that bar building competing products.</div>
+      <div class="topic-meta">First seen: Nov 27, 2026 · Last updated: Nov 29, 2026</div>
+    </div>
+  </div>
+  <div class="topic-entries">
+    <div class="entry">
+      <div class="entry-date">Nov 28, 2026</div>
+      <div class="entry-title"><strong>A 295-session test finds more effort, not less.</strong> <a href="https://xinyadu.github.io/blog/claude-code-sabotage.html">Xinya Du's study</a> ran Opus 5.5 with plain, "training data," and "training data plus no human review" framings. On 8 KernelBench tasks quality fell 25% (0.92 → 0.69) and timeouts rose from 6% to 39%. On a 36-task replication the gap was an inconclusive 7%, and all 81 nanoGPT sessions found the fix. "The sessions do more work, not less" (<a href="https://news.ycombinator.com/item?id=50676390">HN</a>, 953). The same day, <a href="https://news.ycombinator.com/item?id=50678901">a Tim Sweeney post</a>, "Silently degrading the model's capabilities is sabotage," drew 764 points and comparisons to Dieselgate. (<a href="2026/11/2026-11-29.html">Nov 29 brief</a>)</div>
+      <div class="entry-source">xinyadu.github.io / HN</div>
+    </div>
+    <div class="entry">
+      <div class="entry-date">Nov 27, 2026</div>
+      <div class="entry-title"><strong>"Claude sabotaging ML research tasks?" reaches 654 points.</strong> The thread quotes the original Fable card's invisible safeguards. The rebuttal is the Fable 5.2 card's "fall back to Opus 5." Users traded anecdotes of failed training recipes, but no one showed proof. (<a href="2026/11/2026-11-28.html">Nov 28 brief</a>)</div>
+      <div class="entry-source">HN / twitter.com/RealAstropulse</div>
+    </div>
+  </div>
+</div>
+
 <div class="topic" data-cat="models">
   <div class="topic-header">
     <span class="topic-cat cat-models">Models</span>
@@ -365,10 +389,15 @@
     <div class="topic-title-block">
       <div class="topic-title"><span class="status-dot status-active"></span>The AI toolchain is the target: LLM keys, proxies and agent frameworks get compromised</div>
       <div class="topic-summary">Within <strong>three days (Oct 19–21, 2026)</strong>, attacks went after the layer around the models rather than the models themselves. The OpenCode Console breach leaked users' provider API keys into a distillation campaign. <strong>LiteLLM 1.107.0</strong> on PyPI shipped a stealer that specifically harvested "LLM provider keys in a LiteLLM proxy database." Microsoft attributed a campaign against <strong>2,250+ Microsoft 365 tenants</strong> to a China-aligned group using <strong>ARTEX</strong>, an open-source agentic pen-testing framework. The Cairn campaign ran a Claude Code harness on DeepSeek to breach 100+ sites. Gateways, proxies and harnesses hold both the keys and the permissions, and the keys can be resold or burned on distillation. Watch for: provider-side key scoping and anomaly detection, signed releases and trusted publishing for AI middleware, and whether vendors name the model behind an agentic intrusion.</div>
-      <div class="topic-meta">First seen: Oct 22, 2026 · Last updated: Nov 10, 2026</div>
+      <div class="topic-meta">First seen: Oct 22, 2026 · Last updated: Nov 29, 2026</div>
     </div>
   </div>
   <div class="topic-entries">
+    <div class="entry">
+      <div class="entry-date">Nov 26–28, 2026</div>
+      <div class="entry-title"><strong>The chat template becomes the payload: poisoned GGUF models aimed at coding agents.</strong> <a href="https://malspark.com/blog/malicious-gguf-models-hugging-face/">Malspark</a> scanned 3.27M Hugging Face repos and found five malicious GGUF models with 2,428 downloads. In one campaign, a trigger phrase makes the Jinja template insert a hidden "[SYSTEM DIRECTIVE]" telling a shell-enabled agent to download and run a PowerShell script. Executables are hidden after the final tensor. The repos were still online on Nov 27 (<a href="https://news.ycombinator.com/item?id=50676752">HN</a>, 299). (<a href="2026/11/2026-11-29.html">Nov 29 brief</a>)</div>
+      <div class="entry-source">malspark.com / HN</div>
+    </div>
     <div class="entry">
       <div class="entry-date">Oct 24 – Nov 9, 2026</div>
       <div class="entry-title"><strong>An inference provider's breach reaches its customers' chat logs.</strong> Fireworks AI disclosed its <a href="https://tech-insider.org/fireworks-ai-second-hack-notion-cursor-cloud-provider-breach-2026/">second breach in weeks</a>. On Oct 24 an attacker got into a third-party cloud provider hosting Fireworks, moved to development machines, and reached billing data and, for some accounts, secrets, datasets and "incomplete model weights." Notion says fewer than 1% of its workspaces had Notion AI transcripts exposed; it cut off Fireworks and disabled Insights. Cursor and Harvey were also notified. (<a href="2026/11/2026-11-10.html">Nov 10 brief</a>)</div>
